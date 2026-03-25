@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Proposal — Leila Hariri Dental Clinic × Web Vanguard</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0C0C0C;
+      --surface: #131313;
+      --border: #1F1F1F;
+      --accent: #C8A96E;
+      --sage: #2D4A3E;
+      --text: #F5F5F0;
+      --muted: #777;
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.65; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+
+    nav { padding: 22px 0; border-bottom: 1px solid var(--border); }
+    nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; letter-spacing: 0.04em; }
+    .logo span { color: var(--accent); }
+    .nav-date { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+
+    .hero { padding: 88px 0 64px; }
+    .hero-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 6vw, 68px);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub { font-size: 16px; color: var(--muted); max-width: 520px; line-height: 1.7; }
+
+    .pain { padding: 60px 0; border-top: 1px solid var(--border); }
+    .section-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; }
+    .pain-list { display: flex; flex-direction: column; gap: 14px; }
+    .pain-item { display: flex; gap: 18px; align-items: flex-start; padding: 20px; border: 1px solid var(--border); transition: border-color .2s; }
+    .pain-item:hover { border-color: var(--accent); }
+    .pain-num { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #222; font-weight: 700; line-height: 1; min-width: 36px; }
+    .pain-text { font-size: 14px; color: var(--muted); padding-top: 3px; line-height: 1.6; }
+
+    .demo { padding: 60px 0; border-top: 1px solid var(--border); }
+    .demo h2 { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; margin-bottom: 28px; line-height: 1.1; }
+    .demo h2 em { font-style: italic; color: var(--accent); }
+    .demo-frame { border: 1px solid var(--border); overflow: hidden; position: relative; background: #1A1A1A; }
+    .demo-bar { background: #1A1A1A; padding: 10px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+    .demo-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .demo-url-bar { flex: 1; background: #111; border-radius: 4px; padding: 4px 10px; font-size: 11px; color: var(--muted); font-family: monospace; }
+    .demo-img { width: 100%; display: block; max-height: 420px; object-fit: cover; object-position: top; }
+    .demo-cta { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: var(--surface); border-top: 1px solid var(--border); }
+    .demo-cta span { font-size: 12px; color: var(--muted); }
+    .demo-link { font-size: 12px; color: var(--accent); text-decoration: none; border: 1px solid var(--accent); padding: 7px 18px; letter-spacing: 0.05em; transition: all .2s; }
+    .demo-link:hover { background: var(--accent); color: #000; }
+
+    .includes { padding: 60px 0; border-top: 1px solid var(--border); }
+    .includes h2 { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; margin-bottom: 28px; line-height: 1.1; }
+    .includes h2 em { font-style: italic; color: var(--accent); }
+    .includes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .includes-grid { grid-template-columns: 1fr; } }
+    .include-item { display: flex; gap: 12px; align-items: flex-start; padding: 15px 16px; border: 1px solid var(--border); }
+    .include-check { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+    .include-text { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+    .pricing { padding: 60px 0; border-top: 1px solid var(--border); }
+    .pricing h2 { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; margin-bottom: 28px; }
+    .price-card { border: 1px solid var(--accent); padding: 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .price-plan { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; }
+    .price-desc { font-size: 13px; color: var(--muted); margin-top: 5px; }
+    .price-amount { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 700; color: var(--accent); white-space: nowrap; line-height: 1; }
+    .price-note { font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.6; }
+
+    .cta { padding: 80px 0; border-top: 1px solid var(--border); text-align: center; }
+    .cta h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4.5vw, 52px); font-weight: 700; margin-bottom: 12px; line-height: 1.1; }
+    .cta h2 em { font-style: italic; color: var(--accent); }
+    .cta p { color: var(--muted); margin-bottom: 40px; font-size: 15px; }
+    .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #000; padding: 14px 28px; font-size: 13px; font-weight: 600; text-decoration: none; letter-spacing: 0.07em; text-transform: uppercase; transition: opacity .2s; }
+    .btn-primary:hover { opacity: .85; }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); color: var(--muted); padding: 14px 28px; font-size: 13px; text-decoration: none; letter-spacing: 0.07em; text-transform: uppercase; transition: border-color .2s, color .2s; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer { padding: 28px 0; border-top: 1px solid var(--border); }
+    footer .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    footer p { font-size: 11px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">WEB<span>V</span></div>
+    <span class="nav-date">Confidential · 25 March 2026</span>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <p class="hero-label">Web Proposal · Holistic Dental · Dubai</p>
+    <h1>A website worthy of<br><em>Leila Hariri Dental Clinic.</em></h1>
+    <p class="hero-sub">We noticed your current website has a critical issue that's costing you patients every day. We already built the solution. Here it is.</p>
+  </div>
+</section>
+
+<section class="pain">
+  <div class="container">
+    <p class="section-label">What we noticed</p>
+    <div class="pain-list">
+      <div class="pain-item">
+        <div class="pain-num">01</div>
+        <p class="pain-text">Your website's browser tab reads "My Store" — a default Shopify placeholder. Every patient who visits sees this, and it signals an unconfigured, untrustworthy website before they read a single word.</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-num">02</div>
+        <p class="pain-text">Searching "holistic dentist Dubai" or "ceramic veneers Dubai" on Google — you don't appear. Patients who would choose you for your biocompatible approach are booking elsewhere.</p>
+      </div>
+      <div class="pain-item">
+        <div class="pain-num">03</div>
+        <p class="pain-text">No WhatsApp contact button. In Dubai, patients expect to message directly before booking — this is the fastest way to convert interest into appointments, and it's missing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo">
+  <div class="container">
+    <h2>Your new website,<br><em>ready to launch.</em></h2>
+    <div class="demo-frame">
+      <div class="demo-bar">
+        <span class="demo-dot" style="background:#ff5f56"></span>
+        <span class="demo-dot" style="background:#ffbd2e"></span>
+        <span class="demo-dot" style="background:#27c93f"></span>
+        <span class="demo-url-bar">leila-dental.vercel.app</span>
+      </div>
+      <img class="demo-img"
+        src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?w=1200&q=80&fit=crop&crop=top"
+        alt="Leila Hariri Dental Clinic website preview"
+        loading="lazy"
+      />
+      <div class="demo-cta">
+        <span>Live demo — built for Leila Hariri Dental Clinic</span>
+        <a href="https://leila-dental.vercel.app" target="_blank" class="demo-link">View live →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="includes">
+  <div class="container">
+    <h2>Everything<br><em>included.</em></h2>
+    <div class="includes-grid">
+      <div class="include-item"><span class="include-check">✓</span><span class="include-text">Custom responsive website (mobile-first)</span></div>
+      <div class="include-item"><span class="include-check">✓</span><span class="include-text">Contact form → directly to your inbox</span></div>
+      <div class="include-item"><span class="include-check">✓</span><span class="include-text">WhatsApp click-to-chat button</span></div>
+      <div class="include-item"><span class="include-check">✓</span><span class="include-text">Google Maps embed for your clinic location</span></div>
+      <div class="include-item"><span class="include-check">✓</span><span class="include-text">Full local SEO — title, meta, keywords fixed</span></div>
+      <div class="include-item"><span class="include-check">✓</span><span class="include-text">Google Analytics GA4</span></div>
+      <div class="include-item"><span class="include-check">✓</span><span class="include-text">Structured data (Google-ready, LocalBusiness schema)</span></div>
+      <div class="include-item"><span class="include-check">✓</span><span class="include-text">All your services showcased professionally</span></div>
+      <div class="include-item"><span class="include-check">✓</span><span class="include-text">48h delivery with your real data</span></div>
+      <div class="include-item"><span class="include-check">✓</span><span class="include-text">You own 100% of the code, forever</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="container">
+    <h2>Investment</h2>
+    <div class="price-card">
+      <div>
+        <p class="price-plan">Launch Plan</p>
+        <p class="price-desc">Multi-page · Form · WhatsApp · Full SEO · GA4</p>
+      </div>
+      <p class="price-amount">AED 2,500</p>
+    </div>
+    <p class="price-note">50% on approval · 50% on delivery. You own the domain and code from day one. No monthly fees, no lock-in.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Ready to put your<br><em>name on it?</em></h2>
+    <p>No tech jargon. No long contracts. A website that builds trust from the first click.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/971501234567?text=Hi%2C%20I%20saw%20the%20proposal%20for%20Leila%20Hariri%20Dental%20Clinic%20and%20I%27m%20interested" class="btn-primary">
+        WhatsApp us →
+      </a>
+      <a href="mailto:hello@webvanguard.co?subject=Proposal%20for%20Leila%20Hariri%20Dental%20Clinic" class="btn-outline">
+        Email us
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© Web Vanguard 2026 · <a href="https://webvanguard.co">webvanguard.co</a></p>
+    <p>hello@webvanguard.co</p>
+  </div>
+</footer>
+
+</body>
+</html>
